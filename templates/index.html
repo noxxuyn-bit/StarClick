@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d20">
+<title>StarClick — Santa Boss</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<div class="snow" id="snow"></div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div><b>STAR<span>CLICK</span></b><small>WINTER EDITION</small></div>
+    </div>
+    <div class="online"><i></i> LIVE GAME</div>
+  </header>
+
+  <section class="welcome">
+    <div><small class="eyebrow">XUSH KELIBSIZ</small>
+      <h1>Salom, <span id="profile">Player</span> 👋</h1>
+      <p>Santa Boss bilan sarguzasht boshlanadi!</p>
+    </div>
+    <div class="avatar">🎅</div>
+  </section>
+
+  <section class="wallet glass">
+    <div class="wallet-top"><span>⭐ SIZNING YULDUZLARINGIZ</span><span class="wallet-tag">MY BALANCE</span></div>
+    <div class="wallet-value"><span>✦</span><strong id="balance">0</strong></div>
+    <div class="wallet-bottom"><span>Virtual o‘yin ballari</span><span>⭐ STAR POINTS</span></div>
+  </section>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="section-heading"><div><small class="eyebrow">ASOSIY MAYDON</small><h2>Santa Boss 🎅</h2></div><span class="season">❄ WINTER EVENT</span></div>
+      <div class="arena">
+        <div class="arena-glow"></div><div class="moon">🌕</div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sparkles">✦　✧　✦　✧</div>
+        <div class="scene">
+          <img class="santa" id="santa" src="/static/images/santa.png" alt="Santa Boss">
+          <div id="floating" class="floating"></div>
+        </div>
+        <div class="boss-label"><span class="boss-dot"></span> FINAL BOSS <span>• LVL 01</span></div>
+      </div>
+
+      <div class="progress-card glass">
+        <div class="progress-info"><span>⭐ KEYINGI BOSQICH</span><b id="progressText">0 / 100</b></div>
+        <div class="progress"><div class="progress-fill" id="progress"></div></div>
+        <small>Har 100 ta bosishda progress to‘ladi</small>
+      </div>
+
+      <button id="hit" class="hit"><span>⭐</span> BOSSNI UR! <span>⭐</span><small>+1 VIRTUAL YULDUZ</small></button>
+
+      <div class="stats-grid">
+        <div class="stat glass"><span>👊</span><small>JAMI BOSISHLAR</small><b id="clicks">0</b></div>
+        <div class="stat glass"><span>🔥</span><small>O‘YIN HOLATI</small><b>ACTIVE</b></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-missions">
+      <div class="section-heading"><div><small class="eyebrow">YANGI MAQSADLAR</small><h2>Missiyalar 🎯</h2></div></div>
+      <div class="feature-card glass"><div class="feature-icon">🚀</div><h3>Missiyalar tayyorlanmoqda</h3><p>Tez orada kundalik vazifalar va bajarilgan topshiriqlar uchun virtual yulduzlar qo‘shiladi.</p><span class="coming">TEZ KUNDA</span></div>
+    </section>
+
+    <section class="page" id="page-leaderboard">
+      <div class="section-heading"><div><small class="eyebrow">ENG FAOL O‘YINCHILAR</small><h2>Reyting 🏆</h2></div></div>
+      <div class="feature-card glass"><div class="feature-icon">🏆</div><h3>Reyting jadvali</h3><p>O‘yinchilar reytingi server bazasiga ulanmoqda. Reyting tayyor bo‘lgach, haqiqiy natijalar ko‘rsatiladi.</p><span class="coming">TEZ KUNDA</span></div>
+    </section>
+
+    <section class="page" id="page-rewards">
+      <div class="section-heading"><div><small class="eyebrow">VIRTUAL SOVG‘ALAR</small><h2>Mukofotlar 🎁</h2></div></div>
+      <div class="feature-card glass"><div class="feature-icon">🎁</div><h3>Mukofotlar markazi</h3><p>O‘yin ichidagi virtual sovg‘alar va yutuqlar tizimi keyingi bosqichda qo‘shiladi.</p><span class="coming">TEZ KUNDA</span></div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="section-heading"><div><small class="eyebrow">O‘YINCHI MA’LUMOTLARI</small><h2>Profil 👤</h2></div></div>
+      <div class="profile-card glass"><div class="profile-avatar">🎅</div><h3 id="profileName">Player</h3><span class="coming">STARCLICK PLAYER</span>
+        <div class="profile-stats"><div><b id="profileBalance">0</b><small>YULDUZLAR</small></div><div><b id="profileClicks">0</b><small>BOSISHLAR</small></div></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home"><span>🏠</span><small>Home</small></button>
+    <button class="nav-item" data-page="missions"><span>🎯</span><small>Missiya</small></button>
+    <button class="nav-item nav-main" data-page="home"><span>⭐</span><small>Play</small></button>
+    <button class="nav-item" data-page="leaderboard"><span>🏆</span><small>Reyting</small></button>
+    <button class="nav-item" data-page="profile"><span>👤</span><small>Profil</small></button>
+  </nav>
+  <footer>❄ STARCLICK <span>•</span> VIRTUAL GAME EXPERIENCE ❄</footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
