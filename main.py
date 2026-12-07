@@ -104,7 +104,8 @@ def run_bot():
     if bot:
         bot.infinity_polling(skip_pending=True, timeout=30)
 
+if bot:
+    threading.Thread(target=run_bot, daemon=True, name="telegram-bot").start()
+
 if __name__ == "__main__":
-    if bot:
-        threading.Thread(target=run_bot, daemon=True).start()
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
